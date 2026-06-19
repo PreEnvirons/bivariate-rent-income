@@ -6,21 +6,25 @@ por **terciles nacionales** de España. Inspirado en
 [bivariate-urban-access](https://preenvirons.github.io/bivariate-urban-access/).
 
 ## Funciones
-- Selector de área: Illes Balears (07) · Las Palmas (35) · S.C. Tenerife (38).
-- Coropleta bivariada 3×3 (paleta DkBlue) con encuadre automático por área.
+- **Selector por isla**: archipiélago completo o isla concreta (Mallorca,
+  Menorca, Eivissa, Formentera / Gran Canaria, Lanzarote, Fuerteventura /
+  Tenerife, La Palma, La Gomera, El Hierro), con encuadre automático.
+- Coropleta bivariada 3×3 (paleta DkBlue) en el mapa (Leaflet).
+- **Pestaña de dispersión** (Plotly): alquiler (x) × renta (y), puntos coloreados
+  por clase bivariada y líneas de los terciles nacionales.
 - Leyenda bivariada **clicable**: pulsa una casilla para resaltar ese grupo
-  (p. ej. *alquiler alto + renta baja* = estrés de accesibilidad).
+  simultáneamente en el mapa y en la dispersión.
 - Tooltip por sección: municipio, alquiler €/m²·mes, renta €/persona y clase.
-- Panel lateral con conteos y medianas del área, y los cortes nacionales.
+- Panel lateral con conteos y medianas del área seleccionada.
 
 ## Estructura
 ```
-visor/
+bivariate-rent-income/
 ├── index.html
 ├── css/style.css
 ├── js/app.js
 └── data/
-    ├── balears.geojson      # secciones 07 (WGS84)
+    ├── balears.geojson      # secciones 07 (WGS84, con campo isla)
     ├── laspalmas.geojson    # secciones 35
     ├── sctenerife.geojson   # secciones 38
     └── meta.json            # cortes de los terciles
